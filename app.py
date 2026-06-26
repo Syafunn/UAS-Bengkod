@@ -1,6 +1,17 @@
 import streamlit as st
 import pandas as pd
 import joblib
+import sys
+
+# ==============================================================================
+# KODE PENYELAMAT: MENANGGULANGI ERROR _RemainderColsList AKIBAT BEDA VERSI SKLEARN
+# ==============================================================================
+import sklearn.compose._column_transformer
+if not hasattr(sklearn.compose._column_transformer, '_RemainderColsList'):
+    class _RemainderColsList(list):
+        pass
+    sklearn.compose._column_transformer._RemainderColsList = _RemainderColsList
+# ==============================================================================
 
 # 1. Judul dan Deskripsi Aplikasi
 st.set_page_config(page_title="Prediksi Churn Pelanggan", layout="wide")
@@ -89,7 +100,6 @@ if st.button("🔮 Prediksi Status Churn", type="primary"):
         'last_3_month_purchase_freq': [last_3_month_purchase_freq]
     })
     
-    # Karena kita menggunakan pipeline, data ini akan otomatis di-encode dan discaling!
     try:
         prediction = model.predict(input_data)
         
