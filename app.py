@@ -33,7 +33,7 @@ with col1:
     age = st.number_input("Age", min_value=15, max_value=100, value=30)
     country = st.selectbox("Country", ['UK', 'Germany', 'India', 'USA', 'Other'])
     city = st.text_input("City", value="London")
-    subscription_type = st.selectbox("Subscription Type", ['Free', 'Monthly', 'Annual'])
+    subscription_type = st.selectbox("Subscription Type", ['Monthly', 'Annual'])
     is_premium_user = st.selectbox("Is Premium User?", [0, 1])
 
 with col2:
